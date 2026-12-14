@@ -1,0 +1,61 @@
+# =====================================================================
+#  Счёт в углу + экран результата
+#  Файл: game/screens_custom.rpy
+# =====================================================================
+
+## Счёт в правом верхнем углу
+screen score_hud():
+    zorder 100
+    frame:
+        xalign 1.0
+        yalign 0.0
+        xmargin 12
+        ymargin 12
+        xpadding 18
+        ypadding 10
+        background "#000000b3"
+        text "Счёт: [score]" size 26 color "#ffffff"
+
+
+## Экран результата
+screen result_screen(final_score, mistakes, grade_text):
+    tag result
+    zorder 200
+    modal True
+
+    add Solid("#000000b3")          # затемнение поверх сцены
+
+    frame:
+        xalign 0.5
+        yalign 0.5
+        xsize 560
+        xpadding 40
+        ypadding 40
+        background "#2d3436"
+
+        vbox:
+            spacing 18
+            xfill True
+
+            text "Результат" size 44 color "#ffeaa7" xalign 0.5
+
+            null height 8
+
+            text "Итоговый счёт: [final_score] / [MAX_SCORE]" size 30 xalign 0.5
+            text "Ошибок: [mistakes]" size 22 color "#b2bec3" xalign 0.5
+
+            null height 8
+
+            text grade_text size 36 color "#55efc4" xalign 0.5
+
+            null height 16
+
+            textbutton "Пройти заново":
+                xalign 0.5
+                xsize 320
+                action Return("restart")
+
+            textbutton "В главное меню":
+                xalign 0.5
+                xsize 320
+                action Return("menu")
